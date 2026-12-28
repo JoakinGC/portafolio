@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -40 840 540" font-family="Segoe UI, Arial, sans-serif">
+<rect x="-60" y="-40" width="840" height="540" fill="#0b0a24"/>
+<g fill="none" stroke="#915EFF" stroke-width="3"><path d="M190 100H270Q290 100 290 120V210"/><path d="M190 230H270"/><path d="M190 360H270Q290 360 290 340V250"/><path d="M450 230H530" stroke="#00cea8"/></g>
+<g fill="#151030" stroke="#5b4b9a" stroke-width="2"><rect x="50" y="65" width="140" height="70" rx="12"/><rect x="50" y="195" width="140" height="70" rx="12"/><rect x="50" y="325" width="140" height="70" rx="12"/><rect x="530" y="195" width="140" height="70" rx="12" stroke="#00cea8"/></g>
+<rect x="270" y="160" width="180" height="140" rx="16" fill="#915EFF"/>
+<g fill="#fff" text-anchor="middle" font-size="20"><text x="120" y="107">Sensor 1</text><text x="120" y="237">Sensor 2</text><text x="120" y="367">Sensor 3</text><text x="600" y="237">Cliente</text><text x="360" y="225" font-size="28" font-weight="700">Mosquitto</text><text x="360" y="258" font-size="18">TLS + ACL</text></g>
+<text x="400" y="345" fill="#aaa6c3" text-anchor="start" font-size="18">QoS 1 / Last Will</text>
+</svg>
