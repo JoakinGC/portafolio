@@ -30,6 +30,17 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (loading) return;
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+
+    if (!name || !email || !message) {
+      toast.error(t("fillAllFields"));
+      return;
+    }
+
     setLoading(true);
 
     emailjs
@@ -37,11 +48,11 @@ const Contact = () => {
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
-          from_name: form.name,
+          from_name: name,
           to_name: "Full Stack",
-          from_email: form.email,
+          from_email: email,
           to_email: "joakingcontreras2@gmail.com",
-          message: form.message,
+          message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
       )
@@ -83,6 +94,8 @@ const Contact = () => {
             <span className='text-black dark:text-white font-medium mb-4'>{t("Your Name")}</span>
             <input
               type='text'
+              required
+              autoComplete='name'
               name='name'
               value={form.name}
               onChange={handleChange}
@@ -94,6 +107,8 @@ const Contact = () => {
             <span className='text-black dark:text-white font-medium mb-4'>{t("Your email")}</span>
             <input
               type='email'
+              required
+              autoComplete='email'
               name='email'
               value={form.email}
               onChange={handleChange}
@@ -105,6 +120,7 @@ const Contact = () => {
             <span className='text-black dark:text-white font-medium mb-4'>{t("Your Message")}</span>
             <textarea
               rows={7}
+              required
               name='message'
               value={form.message}
               onChange={handleChange}
@@ -115,7 +131,8 @@ const Contact = () => {
           
           <button
             type='submit'
-            className='bg-tertiaryLight dark:bg-tertiary py-3 px-8 rounded-xl outline-none text-black dark:text-white font-bold shadow-md shadow-primary'
+            disabled={loading}
+            className='bg-tertiaryLight dark:bg-tertiary py-3 px-8 rounded-xl outline-none text-black dark:text-white font-bold shadow-md shadow-primary disabled:opacity-60 disabled:cursor-not-allowed'
           >
             {loading ? t("Sending...") : t("Send")}
           </button>
