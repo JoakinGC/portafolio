@@ -51,6 +51,7 @@ import multiModal from "./multiModal.png";
 import robot from "./robot.webp";
 import pageReloj from "./boxer.webp";
 import mqttPlatform from "./mqttPlatform.svg";
+import industrialLab from "./industrialLab.webp";
 import podcast from "./podcast.webp";
 import hiddenWords from "./hiddenWords.webp";
 import petRecognition from "./petRecognition.png";
@@ -109,6 +110,7 @@ export {
   robot,
   pageReloj,
   mqttPlatform,
+  industrialLab,
   podcast,
   hiddenWords,
   petRecognition,

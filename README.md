@@ -9,7 +9,7 @@ Soy desarrollador Full Stack y de integración de software industrial. Aquí pre
 ## Qué incluye
 
 - Trayectoria profesional, formación e idiomas.
-- Proyectos con enlace a su código, empezando por [MQTT Platform](https://github.com/JoakinGC/mqtt-platform).
+- Proyectos con enlace a su código, empezando por [Industrial Lab](https://github.com/JoakinGC/industrial-lab) y [MQTT Platform](https://github.com/JoakinGC/mqtt-platform).
 - Escenas 3D interactivas.
 - Modo claro y oscuro.
 - Formulario de contacto que envía el mensaje por correo, sin servidor propio.

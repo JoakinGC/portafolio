@@ -197,6 +197,7 @@ const resources = {
             "lessProjects": "Show fewer projects",
             "hiddenWordsDesc": "Word memory game with a timer and scoring. React and TypeScript front end with Clerk sign-in, and a Node, Express and Prisma back end with MySQL, built with clean architecture.",
             "navWork": "Experience",
+            "industrialLabDesc": "A simulated pumping station you can break on demand: frozen sensors, tripped pumps or lost links. It includes an OPC UA to MQTT gateway that keeps data on disk during outages and a SCADA alarm engine. Java and Spring Boot with React panels, started with one command and covered by more than 400 tests.",
             "mqttDesc": "MQTT messaging platform for IoT devices: a Mosquitto broker in Docker with TLS and its own CA, per-device permissions, Last Will and persistent QoS 1 sessions. Includes a Python simulator and 28 integration tests with pytest.",
             "whatsapp": {
               "title": "Data protection notice",
@@ -530,6 +531,7 @@ const resources = {
             "lessProjects": "Ver menos proyectos",
             "hiddenWordsDesc": "Juego de memoria con palabras, con cronómetro y puntuación. Frontend en React y TypeScript con acceso mediante Clerk, y backend en Node, Express y Prisma con MySQL, con arquitectura limpia.",
             "navWork": "Experiencia",
+            "industrialLabDesc": "Una estación de bombeo simulada que se avería cuando quieres: sensores congelados, bombas paradas o cortes de conexión. Incluye una pasarela OPC UA a MQTT que guarda los datos en disco durante los cortes y un motor de alarmas SCADA. Java y Spring Boot con paneles en React, arranque con un comando y más de 400 pruebas.",
             "mqttDesc": "Plataforma de mensajería MQTT para dispositivos IoT: broker Mosquitto en Docker con TLS y CA propia, permisos por dispositivo, Last Will y sesiones persistentes QoS 1. Incluye un simulador en Python y 28 pruebas de integración con pytest.",
             "whatsapp": {
               "title": "Aviso de protección de datos",

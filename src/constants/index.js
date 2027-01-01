@@ -42,6 +42,7 @@ import {
   robot,
   pageReloj,
   mqttPlatform,
+  industrialLab,
   podcast,
   hiddenWords,
   petRecognition,
@@ -311,6 +312,48 @@ const testimonials = [
 ];
 
 const projects = [
+  {
+    name: "Industrial Lab",
+    description:
+      "industrialLabDesc",
+    tags: [
+      {
+        name: "java",
+        color: "text-orange-400",
+      },
+      {
+        name: "spring",
+        color: "green-text-gradient",
+      },
+      {
+        name: "opc-ua",
+        color: "text-teal-300",
+      },
+      {
+        name: "modbus",
+        color: "text-stone-400",
+      },
+      {
+        name: "mqtt",
+        color: "text-violet-400",
+      },
+      {
+        name: "react",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "typescript",
+        color: "text-blue-400",
+      },
+      {
+        name: "docker",
+        color: "text-cyan-400",
+      },
+    ],
+    image: industrialLab,
+    source_code_link: "https://github.com/JoakinGC/industrial-lab",
+    link: null
+  },
   {
     name: "MQTT Platform",
     description:
