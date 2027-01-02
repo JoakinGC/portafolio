@@ -61,7 +61,7 @@ const WhatsAppButton = () => {
       {showConsent && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded-xl max-w-md shadow-lg">
-            <h2 className="text-lg font-semibold mb-4">{t("whatsapp.title")}</h2>
+            <h2 className="text-lg font-semibold mb-4 text-gray-900">{t("whatsapp.title")}</h2>
             <p className="text-sm text-gray-700 mb-4">
               {t("whatsapp.text")}{" "}
               <a href={pathFor("privacyPolicy", i18n.language)} className="underline text-blue-600">{t("whatsapp.policy")}</a>{" "}
