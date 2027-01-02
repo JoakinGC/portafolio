@@ -1,31 +1,8 @@
-import { Html, useProgress } from "@react-three/drei";
-
-const CanvasLoader = () => {
-  const { progress } = useProgress();
-  return (
-    <Html
-      as='div'
-      center
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        flexDirection: "column",
-      }}
-    >
-      <span className='canvas-loader'></span>
-      <p
-        style={{
-          fontSize: 14,
-          color: "#F1F1F1",
-          fontWeight: 800,
-          marginTop: 40,
-        }}
-      >
-        {progress.toFixed(2)}%
-      </p>
-    </Html>
-  );
-};
+// HTML normal sobre el canvas: <Html> de drei falla al desmontarse con React 19.
+const CanvasLoader = () => (
+  <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
+    <span className="canvas-loader"></span>
+  </div>
+);
 
 export default CanvasLoader;

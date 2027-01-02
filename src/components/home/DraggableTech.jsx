@@ -1,6 +1,7 @@
 import React from "react";
 import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
+import Img from "../generic/Img";
 
 const DraggableTech = ({ technology, index }) => {
   const invert = (technology.name === "Three JS") ? "invert dark:invert-0":"";
@@ -18,7 +19,7 @@ const DraggableTech = ({ technology, index }) => {
           {technology.Icon ? (
             <technology.Icon aria-hidden="true" className="w-full h-full text-[#6d3fd4] dark:text-[#b79bff]" />
           ) : (
-            <img src={technology.icon} alt={technology.name} className={`w-full h-full object-contain ${invert}`} />
+            <Img src={technology.icon} alt={technology.name} className={`w-full h-full object-contain ${invert}`} />
           )}
           <p className="text-[14px] text-black dark:text-white">{technology.name}</p>
         </div>

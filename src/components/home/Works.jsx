@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
 import { useTranslation } from 'react-i18next';
+import Img from "../generic/Img";
 import { styles } from "../../styles";
 import { github } from "../../assets";
 import { SectionWrapper } from "../../hoc";
@@ -32,7 +33,7 @@ const ProjectCard = ({
         className={`${styles.cardBg} p-5 rounded-2xl sm:w-[360px] w-full`}
       >
         <div className='relative w-full h-[230px]'>
-          <img
+          <Img
             src={image}
             alt={t(name)}
             className='w-full h-full object-cover rounded-2xl'
@@ -58,7 +59,7 @@ const ProjectCard = ({
                 aria-label={`${t("seeCode")}: ${t(name)}`}
                 className="bg-gradient-to-r from-gray-900 to-gray-700 w-10 h-10 rounded-full flex justify-center items-center ml-2 hover:scale-110 transition-transform"
               >
-                <img src={github} alt="" className="w-1/2 h-1/2 object-contain" />
+                <Img src={github} alt="" className="w-1/2 h-1/2 object-contain" />
               </a>
             )}
           </div>

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { useTranslation } from 'react-i18next';
 import { toast } from "react-toastify";        
+import { emailjsConfig } from "../../config/emailjs";
 import { styles } from "../../styles";
 import { EarthCanvas } from "../canvas";
 import { SectionWrapper } from "../../hoc";
@@ -34,8 +35,8 @@ const Contact = () => {
 
     emailjs
       .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+        emailjsConfig.serviceId,
+        emailjsConfig.templateId,
         {
           from_name: form.name,
           to_name: "Full Stack",
@@ -43,7 +44,7 @@ const Contact = () => {
           to_email: "joakingcontreras2@gmail.com",
           message: form.message,
         },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
+        emailjsConfig.publicKey
       )
       .then(
         () => {
@@ -66,13 +67,13 @@ const Contact = () => {
   };
 
   return (
-    <div id="contact" className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}>
+    <div className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}>
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
         className='flex-[0.75] bg-white-100 p-8 rounded-2xl dark:bg-black-100'
       >
         <p className={styles.sectionSubText}>{t("Get in touch")}</p>
-        <h3 className={styles.sectionHeadText}>{t("Contact")}</h3>
+        <h2 className={styles.sectionHeadText}>{t("Contact")}</h2>
 
         <form
           ref={formRef}

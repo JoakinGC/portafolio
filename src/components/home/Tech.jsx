@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { DndProvider } from "react-dnd";
-import { HTML5Backend } from "react-dnd-html5-backend";
 import { motion, AnimatePresence } from "framer-motion"; 
 import DraggableTech from "./DraggableTech";
 import { SectionWrapper } from "../../hoc";
@@ -23,7 +21,6 @@ const Tech = () => {
   };
 
   return (
-    <DndProvider backend={HTML5Backend}>
       <motion.section
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -94,7 +91,6 @@ const Tech = () => {
           </div>
         </motion.div>
       </motion.section>
-    </DndProvider>
   );
 };
 

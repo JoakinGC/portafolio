@@ -1,4 +1,4 @@
-import { EarthCanvas, BallCanvas, ComputersCanvas, StarsCanvas } from './canvas';
+import { EarthCanvas, ComputersCanvas, StarsCanvas } from './canvas';
 import Hero from "./home/Hero";
 import Navbar from "./generic/Navbar";
 import About from "./home/About";
@@ -8,7 +8,6 @@ import Experience from "./home/Experience";
 import Works from "./home/Works";
 import Feedbacks from "./home/Feedbacks";
 import Contact from "./home/Contact";
-import CanvasLoader from "./generic/Loader";
 import Notes from './home/Notes';
 import Footer from './generic/Footer';
 import WhatsAppButton from './home/WhatsAppButton';
@@ -31,9 +30,7 @@ export {
   Notes,
   WhatsAppButton,
   Footer,
-  CanvasLoader,
   EarthCanvas, 
-  BallCanvas, 
   ComputersCanvas, 
   StarsCanvas,
   PrivacyPolicy,

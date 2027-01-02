@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
+import { pathFor, parsePath } from "../../seo";
 import { styles } from "../../styles";
 import { navLinks,languages } from "../../constants";
 import { logo, menu, close } from "../../assets";
@@ -12,7 +13,9 @@ const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
+  const { page } = parsePath(pathname);
+  const home = pathFor("home", i18n.language);
 
 
 
@@ -40,11 +43,6 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const changeLanguage = (lng) => {
-    i18n.changeLanguage(lng);
-    document.documentElement.lang = lng;
-  };
-
   return (
     <nav
       className={`${styles.paddingX} w-full flex items-center py-5 fixed top-0 z-20 ${
@@ -53,7 +51,7 @@ const Navbar = () => {
     >
       <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
         <Link
-          to='/'
+          to={home}
           className='flex items-center gap-2'
           onClick={() => {
             setActive("");
@@ -76,7 +74,7 @@ const Navbar = () => {
               } hover:text-black dark:hover:text-white text-[18px] font-medium cursor-pointer`}
               onClick={() => setActive(nav.id)}
             >
-              <a href={`/#${nav.id}`}>{t(nav.title)}</a>
+              <a href={`${home}#${nav.id}`}>{t(nav.title)}</a>
             </li>
           ))}
           <li>
@@ -87,8 +85,8 @@ const Navbar = () => {
             
           
         <div className='sm:flex hidden gap-4'>
-          <button onClick={() => changeLanguage('en')} className='text-black dark:text-white'>EN</button>
-          <button onClick={() => changeLanguage('es')} className='text-black dark:text-white'>ES</button>
+          <Link to={pathFor(page, 'en')} hrefLang='en' className='text-black dark:text-white'>EN</Link>
+          <Link to={pathFor(page, 'es')} hrefLang='es' className='text-black dark:text-white'>ES</Link>
         </div>
         <div className='sm:hidden flex flex-1 justify-end items-center'>
           <ThemeToggle />
@@ -119,16 +117,17 @@ const Navbar = () => {
                     setActive(nav.id);
                   }}
                 >
-                  <a href={`/#${nav.id}`}>{t(nav.title)}</a>
+                  <a href={`${home}#${nav.id}`}>{t(nav.title)}</a>
                 </li>
               ))}
               {languages.map((lan) =>(
                 <li key={lan.id} className='w-full'>
-                  <button 
-                  onClick={() => changeLanguage(lan.value)} 
+                  <Link
+                  to={pathFor(page, lan.value)}
+                  hrefLang={lan.value}
                   className='font-poppins font-medium cursor-pointer text-[16px] text-secondary'
                   >{lan.value.toUpperCase()}
-                  </button>    
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
+import { pathFor } from '../../seo';
 
 const WhatsAppButton = () => {
-  const { t } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [showButton, setShowButton] = useState(true);
   const [showConsent, setShowConsent] = useState(false);
   const threshold = 2000;
@@ -60,7 +61,7 @@ const WhatsAppButton = () => {
             <h2 className="text-lg font-semibold mb-4">{t("whatsapp.title")}</h2>
             <p className="text-sm text-gray-700 mb-4">
               {t("whatsapp.text")}{" "}
-              <a href="/privacy-policy" className="underline text-blue-600">{t("whatsapp.policy")}</a>{" "}
+              <a href={pathFor("privacyPolicy", i18n.language)} className="underline text-blue-600">{t("whatsapp.policy")}</a>{" "}
               {t("whatsapp.and")}{" "}
               <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer" className="underline text-blue-600">WhatsApp</a>.
             </p>

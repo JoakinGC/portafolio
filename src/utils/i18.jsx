@@ -327,6 +327,7 @@ const resources = {
             "TFNotes": "TensorFlow Notes",
             "descripTF": "Machine learning and neural networks with TensorFlow.",
 
+            "notFound":{"title":"Page not found","back":"Back to home"},
             "footer":{
               "legalNotice":"Legal Notice",
               "privacyPolicy":"Privacy Policy",
@@ -659,6 +660,7 @@ const resources = {
             "TFNotes": "Notas de TensorFlow",
             "descripTF": "Aprendizaje automático y redes neuronales con TensorFlow.",
 
+            "notFound":{"title":"Página no encontrada","back":"Volver al inicio"},
             "footer":{
               "legalNotice":"Aviso legal",
               "privacyPolicy":"Políticas de Privacidad",
