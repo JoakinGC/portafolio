@@ -1,3 +1,5 @@
+"use client";
+
 import { Component, Suspense, useEffect, useRef, useState } from "react";
 
 /* Si falla la descarga o no hay WebGL, la página sigue funcionando sin la escena */

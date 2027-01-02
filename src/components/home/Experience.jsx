@@ -1,12 +1,11 @@
+"use client";
+
 import React, { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
-import "react-vertical-timeline-component/style.min.css";
 import Img from "../generic/Img";
 import { SectionWrapper } from "../../hoc";
 import { useTranslation } from "react-i18next";
-import "react-vertical-timeline-component/style.min.css";
-import "../../styles/global.scss";
 import { experience } from "../../constants";
 import {styles} from "../../styles";
 
@@ -26,7 +25,7 @@ const ExperienceCard = ({ item }) => {
       <div className="container  text-black dark:text-white">
         <div className="wrapper">
           <div className={`imageContainer ${item.vertical ? 'vertical' : ''}`} ref={ref}>
-            <Img src={item.img} alt={t(item.title)} className="w-full h-auto rounded-lg" />
+            <Img src={item.img} alt={t(item.title)} sizes="(max-width: 738px) 100vw, 50vw" className="w-full h-auto rounded-lg" />
           </div>
           <motion.div className="textContainer" style={{ y }}>
             <h3>{t(item.title)}</h3>

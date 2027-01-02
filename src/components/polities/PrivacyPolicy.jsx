@@ -1,8 +1,7 @@
-import React from "react";
-import { useTranslation } from "react-i18next";
+import { getT } from "../../utils/serverI18n";
 
-const PrivacyPolicy= () => {
-  const { t } = useTranslation();
+const PrivacyPolicy = ({ lang }) => {
+  const t = getT(lang);
 
   return (
     <main className="container mx-auto py-20 px-4 prose dark:prose-invert space-y-4 leading-relaxed text-justify">

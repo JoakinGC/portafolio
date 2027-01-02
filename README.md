@@ -18,11 +18,11 @@ Soy desarrollador Full Stack y de integración de software industrial. Aquí pre
 
 | Área | Herramientas |
 |---|---|
-| Interfaz | React 19, React Router, Tailwind CSS, Sass |
+| Interfaz | Next.js 16, React 19, Tailwind CSS, Sass |
 | 3D y animación | Three.js, React Three Fiber, Drei, Framer Motion |
 | Idiomas | i18next |
 | Contacto | EmailJS |
-| Compilación y despliegue | Vite, Vercel |
+| Despliegue | Vercel |
 
 ## Ejecutarlo en local
 
@@ -47,6 +47,7 @@ VITE_APP_EMAILJS_PUBLIC_KEY=
 
 ```text
 src/
+├── app/           Rutas: (es) para español y (en) para inglés
 ├── components/
 │   ├── home/      Secciones de la portada
 │   ├── canvas/    Escenas 3D
@@ -57,9 +58,7 @@ src/
 └── utils/         Textos en español e inglés
 ```
 
-`npm run build` genera además el HTML de cada página en español y en inglés (`/en`), `404.html` y `sitemap.xml`.
-
-El plan para pasar a Next.js 16 está en [MIGRACION-NEXT16.md](MIGRACION-NEXT16.md).
+Todas las páginas se generan como HTML estático al compilar, en español y en inglés (`/en`).
 
 Cada cambio en `main` se publica automáticamente en Vercel.
 

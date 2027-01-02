@@ -1,10 +1,14 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslation } from 'react-i18next';
 import { pathFor, parsePath } from "../../seo";
 import { styles } from "../../styles";
 import { navLinks,languages } from "../../constants";
 import { logo, menu, close } from "../../assets";
+import Img from "./Img";
 import ThemeToggle from "./ThemeToggle";
 
 
@@ -13,20 +17,9 @@ const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { hash, pathname } = useLocation();
+  const pathname = usePathname();
   const { page } = parsePath(pathname);
   const home = pathFor("home", i18n.language);
-
-
-
-  useEffect(() => {
-    if (!hash) return;
-    requestAnimationFrame(() => {
-      const id = hash.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    });
-  }, [hash]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -51,14 +44,14 @@ const Navbar = () => {
     >
       <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
         <Link
-          to={home}
+          href={home}
           className='flex items-center gap-2'
           onClick={() => {
             setActive("");
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt='logo' className='w-9 h-9 object-contain' />
+          <Img src={logo} loading='eager' alt='logo' className='w-9 h-9 object-contain' />
           <p className='text-black dark:text-white text-[18px] font-bold cursor-pointer flex '>
             Joaquin &nbsp;
             <span className='sm:block hidden'> | Full Stack</span>
@@ -85,15 +78,15 @@ const Navbar = () => {
             
           
         <div className='sm:flex hidden gap-4'>
-          <Link to={pathFor(page, 'en')} hrefLang='en' className='text-black dark:text-white'>EN</Link>
-          <Link to={pathFor(page, 'es')} hrefLang='es' className='text-black dark:text-white'>ES</Link>
+          <Link href={pathFor(page, 'en')} hrefLang='en' className='text-black dark:text-white'>EN</Link>
+          <Link href={pathFor(page, 'es')} hrefLang='es' className='text-black dark:text-white'>ES</Link>
         </div>
         <div className='sm:hidden flex flex-1 justify-end items-center'>
           <ThemeToggle />
         </div>
         
         <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
+          <Img
             src={toggle ? close : menu}
             alt='menu'
             className='w-[28px] h-[28px] object-contain'
@@ -123,7 +116,7 @@ const Navbar = () => {
               {languages.map((lan) =>(
                 <li key={lan.id} className='w-full'>
                   <Link
-                  to={pathFor(page, lan.value)}
+                  href={pathFor(page, lan.value)}
                   hrefLang={lan.value}
                   className='font-poppins font-medium cursor-pointer text-[16px] text-secondary'
                   >{lan.value.toUpperCase()}

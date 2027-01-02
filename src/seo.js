@@ -71,11 +71,37 @@ export const parsePath = (pathname) => {
   return { lang, page };
 };
 
-export const getMeta = (page, lang) => ({
-  ...META[lang][page],
-  canonical: page === "notFound" ? null : SITE_URL + pathFor(page, lang),
-  image: `${SITE_URL}/og.jpg`,
+/** { es: url, en: url, "x-default": url } */
+export const getLanguageUrls = (page) => ({
+  ...Object.fromEntries(LANGS.map((lang) => [lang, SITE_URL + pathFor(page, lang)])),
+  "x-default": SITE_URL + pathFor(page, DEFAULT_LANG),
 });
+
+/** Objeto metadata de Next.js */
+export const getMetadata = (page, lang) => {
+  const { title, description } = META[lang][page];
+  const icons = { icon: "/logo.svg" };
+  if (page === "notFound") return { title, icons };
+
+  const url = SITE_URL + pathFor(page, lang);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    icons,
+    alternates: { canonical: url, languages: getLanguageUrls(page) },
+    openGraph: {
+      type: "website",
+      siteName: "Joaquín Contreras",
+      locale: lang === "es" ? "es_ES" : "en_US",
+      url,
+      title,
+      description,
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: META[lang].home.title }],
+    },
+    twitter: { card: "summary_large_image" },
+  };
+};
 
 export const getJsonLd = (lang) => ({
   "@context": "https://schema.org",

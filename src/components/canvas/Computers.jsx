@@ -38,11 +38,11 @@ const Computers = ({ isMobile }) => {
 };
 
 const ComputersCanvas = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  // Solo se monta en el navegador (LazyCanvas), así que window existe.
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 500px)").matches);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 500px)");
-    setIsMobile(mediaQuery.matches);
 
     const handleMediaQueryChange = (event) => {
       setIsMobile(event.matches);
