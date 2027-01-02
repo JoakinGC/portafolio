@@ -51,7 +51,7 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}
         >
-          <Img src={logo} alt='logo' className='w-9 h-9 object-contain' />
+          <Img src={logo} loading='eager' alt='logo' className='w-9 h-9 object-contain' />
           <p className='text-black dark:text-white text-[18px] font-bold cursor-pointer flex '>
             Joaquin &nbsp;
             <span className='sm:block hidden'> | Full Stack</span>

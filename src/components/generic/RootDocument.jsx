@@ -27,7 +27,7 @@ const RootDocument = ({ lang, children }) => (
     <body>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       <Providers lang={lang} messages={getClientMessages(lang)}>
-        <div className={`relative z-0 ${styles.bg}`}>
+        <div className={`relative z-0 ${styles.bg} ${styles.cardText}`}>
           <Navbar />
           {children}
           <Footer />
