@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
-import { OrbitControls, Preload, useGLTF, Environment } from "@react-three/drei";
+import { OrbitControls, useGLTF, Environment } from "@react-three/drei";
 
 import SceneFrame from "./SceneFrame";
+import { HERO_LIGHT, HERO_MODEL } from "./heroAssets";
 
 const Computers = ({ isMobile }) => {
-  const computer = useGLTF("/models/imac.glb");
+  const computer = useGLTF(HERO_MODEL);
 
   return (
     <mesh>
       <ambientLight intensity={0.9} />
       <hemisphereLight intensity={0.4} groundColor="black" />
 
-      <directionalLight position={[2, 5, 2]} intensity={1.5} castShadow />
-      <directionalLight position={[0, 3, 5]} intensity={2.5} castShadow />
+      <directionalLight position={[2, 5, 2]} intensity={1.5} />
+      <directionalLight position={[0, 3, 5]} intensity={2.5} />
 
       <pointLight position={[0, 2, 3]} intensity={2.5} decay={1.2} />
 
@@ -21,11 +22,9 @@ const Computers = ({ isMobile }) => {
         angle={0.3}
         penumbra={1}
         intensity={2}
-        castShadow
-        shadow-mapSize={2048}
       />
 
-      <Environment files="/env/city.hdr" />
+      <Environment files={HERO_LIGHT} />
 
       <primitive
         object={computer.scene}
@@ -57,14 +56,12 @@ const ComputersCanvas = () => {
   return (
     <SceneFrame
       frameloop='demand'
-      shadows
       dpr={[1, 2]}
       camera={{ position: [20, 3, 5], fov: 25 }}
       gl={{ preserveDrawingBuffer: true }}
     >
       <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} minPolarAngle={Math.PI / 2} />
       <Computers isMobile={isMobile} />
-      <Preload all />
     </SceneFrame>
   );
 };
