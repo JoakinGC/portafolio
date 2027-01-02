@@ -703,6 +703,7 @@ const experience = [
     id: 2,
     title: "React Native Application",
     img: intecCompanian,
+    vertical: true,
     desc: "desc2",
     link: "https://www.youtube.com/watch?v=FUG6aFM8jdk",
     linkGitHub: "https://github.com/IntecRobots"
@@ -710,7 +711,7 @@ const experience = [
   {
     id: 3,
     title: "Kotlin Application for Robot Control",
-    img: "https://images.pexels.com/photos/6894528/pexels-photo-6894528.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load",
+    img: "https://images.pexels.com/photos/6894528/pexels-photo-6894528.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280",
     desc: "desc3",
     link: "https://intecrobots.com/",
     linkGitHub: "https://github.com/IntecRobots"

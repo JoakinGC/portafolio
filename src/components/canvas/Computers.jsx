@@ -1,11 +1,10 @@
-import React, { Suspense, useEffect, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { useEffect, useState } from "react";
 import { OrbitControls, Preload, useGLTF, Environment } from "@react-three/drei";
 
-import CanvasLoader from "../generic/Loader";
+import SceneFrame from "./SceneFrame";
 
 const Computers = ({ isMobile }) => {
-  const computer = useGLTF("./imac/scene.gltf");
+  const computer = useGLTF("/models/imac.glb");
 
   return (
     <mesh>
@@ -26,7 +25,7 @@ const Computers = ({ isMobile }) => {
         shadow-mapSize={2048}
       />
 
-      <Environment preset="city" />
+      <Environment files="/env/city.hdr" />
 
       <primitive
         object={computer.scene}
@@ -56,19 +55,17 @@ const ComputersCanvas = () => {
   }, []);
 
   return (
-    <Canvas
+    <SceneFrame
       frameloop='demand'
       shadows
       dpr={[1, 2]}
       camera={{ position: [20, 3, 5], fov: 25 }}
       gl={{ preserveDrawingBuffer: true }}
     >
-      <Suspense fallback={<CanvasLoader />}>
-        <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} minPolarAngle={Math.PI / 2} />
-        <Computers isMobile={isMobile} />
-      </Suspense>
+      <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} minPolarAngle={Math.PI / 2} />
+      <Computers isMobile={isMobile} />
       <Preload all />
-    </Canvas>
+    </SceneFrame>
   );
 };
 

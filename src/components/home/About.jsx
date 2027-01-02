@@ -2,6 +2,7 @@ import React from 'react';
 import Tilt from 'react-parallax-tilt';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import Img from '../generic/Img';
 import { styles } from '../../styles';
 import { services } from '../../constants';
 import { SectionWrapper } from '../../hoc';
@@ -21,9 +22,9 @@ const ServiceCard = ({ index, title, icon }) => (
         }}
         className=' dark:bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
       >
-        <img
+        <Img
           src={icon}
-          alt='web-development'
+          alt=""
           className='w-16 h-16 object-contain'
         />
         <h3 className='dark:text-white text-[20px] font-bold text-center'>

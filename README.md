@@ -18,7 +18,7 @@ Soy desarrollador Full Stack y de integración de software industrial. Aquí pre
 
 | Área | Herramientas |
 |---|---|
-| Interfaz | React 18, React Router, Tailwind CSS, Sass |
+| Interfaz | React 19, React Router, Tailwind CSS, Sass |
 | 3D y animación | Three.js, React Three Fiber, Drei, Framer Motion |
 | Idiomas | i18next |
 | Contacto | EmailJS |
@@ -53,8 +53,13 @@ src/
 │   ├── generic/   Navegación, pie de página y tema
 │   └── polities/  Páginas legales
 ├── constants/     Proyectos, experiencia y tecnologías
+├── seo.js         Rutas por idioma y metadatos
 └── utils/         Textos en español e inglés
 ```
+
+`npm run build` genera además el HTML de cada página en español y en inglés (`/en`), `404.html` y `sitemap.xml`.
+
+El plan para pasar a Next.js 16 está en [MIGRACION-NEXT16.md](MIGRACION-NEXT16.md).
 
 Cada cambio en `main` se publica automáticamente en Vercel.
 

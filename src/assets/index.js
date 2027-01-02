@@ -1,16 +1,16 @@
 import logo from "./logo.svg";
-import backend from "./backend.png";
-import creator from "./creator.png";
-import mobile from "./mobile.png";
-import web from "./web.png";
+import backend from "./backend.webp";
+import creator from "./creator.webp";
+import mobile from "./mobile.webp";
+import web from "./web.webp";
 import github from "./github.png";
 import menu from "./menu.svg";
 import close from "./close.svg";
-import imc1 from "./tech/IMC1.png";
-import pawCare from "./tech/PawCareScre.png";
+import imc1 from "./tech/IMC1.webp";
+import pawCare from "./tech/PawCareScre.webp";
 import library from "./tech/prestamos.webp";
-import intecWeb from "../assets/intecWeb.png";
-import intecCompanian from "../assets/inteCCompanian.png";
+import intecWeb from "../assets/intecWeb.webp";
+import intecCompanian from "../assets/inteCCompanian.webp";
 import idrica from "../assets/idrica.webp";
 import scadaIdrica from "../assets/scadaIdrica.webp";
 
@@ -44,19 +44,19 @@ import powerBI from './tech/powerBI.webp';
 import hfIcon from './hf-logo.svg';
 
 
-import carrent from "./carrent.png";
-import jobit from "./jobit.png";
-import tripguide from "./tripguide.png";
-import multiModal from "./multiModal.png";
+import carrent from "./carrent.webp";
+import jobit from "./jobit.webp";
+import tripguide from "./tripguide.webp";
+import multiModal from "./multiModal.webp";
 import robot from "./robot.webp";
 import pageReloj from "./boxer.webp";
 import mqttPlatform from "./mqttPlatform.svg";
 import industrialLab from "./industrialLab.webp";
 import podcast from "./podcast.webp";
 import hiddenWords from "./hiddenWords.webp";
-import petRecognition from "./petRecognition.png";
-import todoApp from "./todoApp.png";
-import calculadora from "./calculadora.png";
+import petRecognition from "./petRecognition.webp";
+import todoApp from "./todoApp.webp";
+import calculadora from "./calculadora.webp";
 
 
 export {

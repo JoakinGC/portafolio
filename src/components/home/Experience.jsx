@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
 import "react-vertical-timeline-component/style.min.css";
+import Img from "../generic/Img";
 import { SectionWrapper } from "../../hoc";
 import { useTranslation } from "react-i18next";
 import "react-vertical-timeline-component/style.min.css";
@@ -13,7 +14,6 @@ import {styles} from "../../styles";
 const ExperienceCard = ({ item }) => {
   const { t } = useTranslation();
   const ref = useRef();
-  const [isVertical, setIsVertical] = React.useState(false);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -21,22 +21,15 @@ const ExperienceCard = ({ item }) => {
 
   const y = useTransform(scrollYProgress, [0, 1], [-300, 300]);
 
-  const handleImageLoad = (e) => {
-    const img = e.target;
-    if (img.naturalHeight > img.naturalWidth) {
-      setIsVertical(true);
-    }
-  };
-
   return (
     <section>
       <div className="container  text-black dark:text-white">
         <div className="wrapper">
-          <div className={`imageContainer ${isVertical ? 'vertical' : ''}`} ref={ref}>
-            <img src={item.img} alt="" className="w-full h-auto rounded-lg" onLoad={handleImageLoad} />
+          <div className={`imageContainer ${item.vertical ? 'vertical' : ''}`} ref={ref}>
+            <Img src={item.img} alt={t(item.title)} className="w-full h-auto rounded-lg" />
           </div>
           <motion.div className="textContainer" style={{ y }}>
-            <h2>{t(item.title)}</h2>
+            <h3>{t(item.title)}</h3>
             <p>{t(item.desc)}</p>
             <div className="buttons mx-auto">
               {item.link && (
@@ -73,7 +66,7 @@ const Experience = () => {
   return (
     <div className="portfolio" ref={ref}>
       <div className="progress">
-        <h1>{t("Featured Works")}</h1>
+        <h2>{t("Featured Works")}</h2>
         <motion.div style={{ scaleX }} className={`progressBar ${styles.bgProgressbar}`}></motion.div>
       </div>
       {experience.map((item) => (

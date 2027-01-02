@@ -13,7 +13,8 @@ class SceneBoundary extends Component {
   }
 }
 
-/* Descarga y monta la escena 3D solo cuando está a punto de verse */
+/* Descarga y monta la escena 3D solo cuando está a punto de verse.
+   En el servidor no se renderiza (como dynamic + ssr: false en Next.js) */
 const LazyCanvas = ({ scene: Scene, className = "w-full h-full" }) => {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -26,7 +27,7 @@ const LazyCanvas = ({ scene: Scene, className = "w-full h-full" }) => {
           observer.disconnect();
         }
       },
-      { rootMargin: "300px" }
+      { rootMargin: "800px 0px" }
     );
 
     observer.observe(ref.current);
