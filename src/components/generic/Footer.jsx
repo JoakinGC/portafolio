@@ -1,5 +1,7 @@
+"use client";
+
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { SectionWrapper } from "../../hoc";
 import { pathFor } from "../../seo";
@@ -7,8 +9,7 @@ import { pathFor } from "../../seo";
 const Footer = () => {
   const { i18n, t } = useTranslation();
   const linkTo = (page) => ({
-    to: pathFor(page, i18n.language),
-    onClick: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+    href: pathFor(page, i18n.language),
     className: "hover:underline",
   });
 

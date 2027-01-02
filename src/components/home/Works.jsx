@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
@@ -36,7 +38,7 @@ const ProjectCard = ({
           <Img
             src={image}
             alt={t(name)}
-            loading='lazy'
+            sizes='(max-width: 640px) 100vw, 360px'
             className='w-full h-full object-cover rounded-2xl'
           />
 

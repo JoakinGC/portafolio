@@ -1,3 +1,5 @@
+"use client";
+
 import { lazy } from "react";
 import LazyCanvas from "./LazyCanvas";
 

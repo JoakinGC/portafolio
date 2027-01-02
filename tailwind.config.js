@@ -1,7 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+const config = {
   content: ["./src/**/*.{js,jsx}"],
-  mode: "jit",
   darkMode:"class",
   theme: {
     extend: {
@@ -23,10 +22,12 @@ module.exports = {
         xs: "450px",
       },
       backgroundImage: {
-        "hero-pattern": "url('/src/assets/herobg.webp')",
-        "hero-pattern-light": "url('/src/assets/herobglight.webp')",
+        "hero-pattern": "url('/herobg.webp')",
+        "hero-pattern-light": "url('/herobglight.webp')",
       },
     },
   },
   plugins: [],
 };
+
+export default config;

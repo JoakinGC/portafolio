@@ -9,7 +9,7 @@ Reseteo global y tipografía principal
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-poppins), sans-serif;
   scroll-behavior: smooth; /* suaviza el scroll */
   color-scheme: dark;      /* modo oscuro por defecto */
 }
@@ -377,7 +377,7 @@ section {
 }
 
 
-#root {
+body {
   margin: 0 auto;
   padding: 0;
   text-align: center;

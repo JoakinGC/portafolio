@@ -1,7 +1,8 @@
-import { useState, useRef, Suspense,useEffect } from "react";
+import { useState, useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import * as random from "maath/random/dist/maath-random.esm";
+import { useIsDark } from "../../utils/theme";
 
 const Stars = (props) => {
   const ref = useRef();
@@ -28,23 +29,8 @@ const Stars = (props) => {
 };
 
 const StarsCanvas = () => {
-  const [color, setColor] = useState("#f272c8");
+  const color = useIsDark() ? "#f272c8" : "#1b1b1b";
 
-
-  useEffect(() => {
-  
-    const isDarkMode = document.documentElement.classList.contains("dark");
-    setColor(isDarkMode ? "#f272c8" : "#1b1b1b");
-
-    const observer = new MutationObserver(() => {
-      const newIsDarkMode = document.documentElement.classList.contains("dark");
-      setColor(newIsDarkMode ? "#f272c8" : "#1b1b1b");
-    });
-
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-
-    return () => observer.disconnect();
-  }, []);
   return (
     <div className='w-full h-auto absolute inset-0 z-[-1]'>
       <Canvas camera={{ position: [0, 0, 1] }}>

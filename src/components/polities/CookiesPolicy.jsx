@@ -1,9 +1,8 @@
-import React from "react";
-import { useTranslation } from "react-i18next";
+import { getT } from "../../utils/serverI18n";
 import { styles } from "../../styles";
 
-const CookiesPolicy = () => {
-  const { t } = useTranslation();
+const CookiesPolicy = ({ lang }) => {
+  const t = getT(lang);
 
   return (
     <section

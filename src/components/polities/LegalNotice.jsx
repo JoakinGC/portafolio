@@ -1,9 +1,8 @@
-import React from "react";
-import { useTranslation } from "react-i18next";
+import { getT } from "../../utils/serverI18n";
 import { styles } from "../../styles";
 
-const LegalNotice = () => {
-  const { t } = useTranslation();
+const LegalNotice = ({ lang }) => {
+  const t = getT(lang);
 
   return (
       <section className={`${styles.paddingX} prose prose-lg py-20 space-y-4 leading-relaxed text-justify`}>

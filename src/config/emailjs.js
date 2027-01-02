@@ -1,7 +1,6 @@
-// Único punto que lee variables de entorno. En Next.js pasarán a ser
-// process.env.NEXT_PUBLIC_EMAILJS_*.
+// Claves públicas de EmailJS. next.config.mjs las toma de VITE_APP_EMAILJS_*.
 export const emailjsConfig = {
-  serviceId: import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-  publicKey: import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
+  serviceId: process.env.EMAILJS_SERVICE_ID,
+  templateId: process.env.EMAILJS_TEMPLATE_ID,
+  publicKey: process.env.EMAILJS_PUBLIC_KEY,
 };

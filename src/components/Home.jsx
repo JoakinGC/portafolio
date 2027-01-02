@@ -1,15 +1,12 @@
-import React from "react";
-import {
-  About,
-  Career,
-  Contact,
-  Experience,
-  Hero,
-  Tech,
-  Works,
-  Notes,
-  StarsCanvas,
-} from "./index";
+import About from "./home/About";
+import Career from "./home/Career";
+import Contact from "./home/Contact";
+import Experience from "./home/Experience";
+import Hero from "./home/Hero";
+import Tech from "./home/Tech";
+import Works from "./home/Works";
+import Notes from "./home/Notes";
+import { StarsCanvas } from "./canvas";
 
 const Home = () => (
   <>

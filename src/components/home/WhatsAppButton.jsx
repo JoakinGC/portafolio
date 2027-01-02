@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
@@ -22,8 +24,9 @@ const WhatsAppButton = () => {
 
   useEffect(() => {
     window.addEventListener('scroll', checkScrollPosition);
-    checkScrollPosition();
+    const frame = requestAnimationFrame(checkScrollPosition);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('scroll', checkScrollPosition);
     };
   }, []);

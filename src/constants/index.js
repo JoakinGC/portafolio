@@ -668,7 +668,7 @@ const projects = [
   },
 ];
 
-// Los textos de cada etapa están en utils/i18.jsx, en "career"
+// Los textos de cada etapa están en utils/messages.js, en "career"
 const career = [
   {
     id: "telecom",
@@ -711,7 +711,11 @@ const experience = [
   {
     id: 3,
     title: "Kotlin Application for Robot Control",
-    img: "https://images.pexels.com/photos/6894528/pexels-photo-6894528.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280",
+    img: {
+      src: "https://images.pexels.com/photos/6894528/pexels-photo-6894528.jpeg?auto=compress&cs=tinysrgb&fm=webp&w=1280",
+      width: 1280,
+      height: 853,
+    },
     desc: "desc3",
     link: "https://intecrobots.com/",
     linkGitHub: "https://github.com/IntecRobots"

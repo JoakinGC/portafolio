@@ -1,17 +1,24 @@
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { pathFor } from "../../seo";
+import Link from "next/link";
+import { LANGS, pathFor } from "../../seo";
+import { getT } from "../../utils/serverI18n";
 import { styles } from "../../styles";
 
-const NotFound = () => {
-  const { i18n, t } = useTranslation();
-
-  return (
-    <main className={`${styles.padding} ${styles.cardText} min-h-[70vh] pt-40 text-center`}>
-      <h1 className="text-4xl font-extrabold mb-6">{t("notFound.title")}</h1>
-      <Link to={pathFor("home", i18n.language)} className="underline">{t("notFound.back")}</Link>
-    </main>
-  );
-};
+// Una sola página 404 para todo el sitio, así que va en los dos idiomas.
+const NotFound = () => (
+  <main className={`${styles.padding} ${styles.cardText} min-h-[70vh] pt-40 sm:pt-40 text-center`}>
+    {LANGS.map((lang, index) => {
+      const t = getT(lang);
+      const Title = index === 0 ? "h1" : "h2";
+      return (
+        <div key={lang} lang={lang} className="mb-10">
+          <Title className={`${index === 0 ? "text-4xl" : "text-2xl"} font-extrabold mb-4`}>
+            {t("notFound.title")}
+          </Title>
+          <Link href={pathFor("home", lang)} className="underline">{t("notFound.back")}</Link>
+        </div>
+      );
+    })}
+  </main>
+);
 
 export default NotFound;

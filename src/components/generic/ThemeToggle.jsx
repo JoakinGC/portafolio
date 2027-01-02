@@ -1,17 +1,10 @@
-import { useState, useEffect } from "react";
+"use client";
+
 import { MdOutlineNightlight, MdLightMode } from "react-icons/md";
+import { setDark, useIsDark } from "../../utils/theme";
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(true);
-
-  useEffect(() => {
-    const htmlElement = document.documentElement;
-    if (isDark) {
-      htmlElement.classList.add("dark");
-    } else {
-      htmlElement.classList.remove("dark");
-    }
-  }, [isDark]);
+  const isDark = useIsDark();
 
   return (
     <label className='relative inline-flex items-center cursor-pointer'>
@@ -19,7 +12,7 @@ const ThemeToggle = () => {
         type="checkbox" 
         className="sr-only peer"
         checked={!isDark} 
-        onChange={() => setIsDark(!isDark)} 
+        onChange={() => setDark(!isDark)} 
       />
       <div className="w-14 h-7 bg-gray-300   rounded-full peer dark:bg-gray-700 peer-checked:bg-gray-50 relative flex items-center transition-all">
         <div className="absolute left-1 flex items-center justify-center w-5 h-5 transition-all duration-300">
