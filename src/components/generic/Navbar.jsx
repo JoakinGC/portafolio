@@ -58,7 +58,7 @@ const Navbar = () => {
           </p>
         </Link>
 
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
+        <ul className='list-none hidden lg:flex flex-row gap-10'>
           {navLinks.map((nav) => (
             <li
               key={nav.id}
@@ -77,19 +77,19 @@ const Navbar = () => {
         
             
           
-        <div className='sm:flex hidden gap-4'>
+        <div className='lg:flex hidden gap-4'>
           <Link href={pathFor(page, 'en')} hrefLang='en' className='text-black dark:text-white'>EN</Link>
           <Link href={pathFor(page, 'es')} hrefLang='es' className='text-black dark:text-white'>ES</Link>
         </div>
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
+        <div className='lg:hidden flex flex-1 justify-end items-center'>
           <ThemeToggle />
         </div>
         
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
+        <div className='lg:hidden flex flex-1 justify-end items-center'>
           <Img
             src={toggle ? close : menu}
             alt='menu'
-            className='w-[28px] h-[28px] object-contain'
+            className='w-[28px] h-[28px] object-contain invert dark:invert-0'
             onClick={() => setToggle(!toggle)}
           />
 
