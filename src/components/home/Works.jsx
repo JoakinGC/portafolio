@@ -36,6 +36,7 @@ const ProjectCard = ({
           <Img
             src={image}
             alt={t(name)}
+            loading='lazy'
             className='w-full h-full object-cover rounded-2xl'
           />
 
